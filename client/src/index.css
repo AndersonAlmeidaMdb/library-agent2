@@ -1,0 +1,447 @@
+/* ── Fonts (mirrored from LMS client) ───────────────────────────────────────── */
+
+@font-face {
+  font-family: 'MongoDB Value Serif Bold';
+  src: local('MongoDB Value Serif Bold'), url('/fonts/MongoDBValueSerif-Bold.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'MongoDB Value Serif Medium';
+  src: local('MongoDB Value Serif Medium'), url('/fonts/MongoDBValueSerif-Medium.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'MongoDB Value Serif';
+  src: local('MongoDB Value Serif'), url('/fonts/MongoDBValueSerif-Regular.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Euclid Circular A';
+  src: local('Euclid Circular A'), url('/fonts/EuclidCircularA-Regular-WebXL.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Euclid Circular A Medium';
+  src: local('Euclid Circular A Medium'), url('/fonts/EuclidCircularA-Medium-WebXL.woff2') format('woff2');
+  font-display: swap;
+}
+
+/* ── Design tokens (LMS brand) ──────────────────────────────────────────────── */
+
+:root {
+  /* Colors */
+  --color-text:           #023430;
+  --color-text-muted:     rgba(2, 52, 48, 0.54);
+  --color-text-disabled:  rgba(2, 52, 48, 0.38);
+  --color-divider:        rgba(2, 52, 48, 0.12);
+
+  --color-bg:             #f9f9f9;
+  --color-surface:        #ffffff;
+  --color-surface-alt:    #fafafa;
+
+  --color-primary:        #f5ddff;
+  --color-primary-mid:    #F2C5EE;
+  --color-primary-dark:   #B45AF2;
+
+  --color-accent:         #00ED64;
+  --color-accent-dark:    #00684A;
+  --color-accent-light:   #E9FF99;
+
+  --color-warn:           #FFC010;
+
+  /* Typography */
+  --font-body:     'Euclid Circular A', Roboto, 'Helvetica Neue', sans-serif;
+  --font-heading:  'MongoDB Value Serif Bold', Georgia, serif;
+  --font-subhead:  'MongoDB Value Serif Medium', Georgia, serif;
+  --font-mono:     'Source Code Pro', ui-monospace, monospace;
+
+  /* Sizing */
+  --radius-sm:  2px;
+  --radius-md:  4px;
+  --radius-lg:  8px;
+
+  --shadow-card: -5px 10px 15px 3px rgba(0, 0, 0, 0.08);
+  --shadow-msg:  0 1px 4px rgba(2, 52, 48, 0.10);
+}
+
+/* ── Reset ──────────────────────────────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Base ───────────────────────────────────────────────────────────────────── */
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 24px;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+#root {
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Chat shell ─────────────────────────────────────────────────────────────── */
+
+main {
+  width: 100%;
+  max-width: 780px;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+main > article {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────────── */
+
+main > article > header {
+  background: var(--color-primary);
+  padding: 1.5rem 2.5rem;
+  border-bottom: 1px solid var(--color-primary-mid);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+main > article > header > figure {
+  width: 2.75rem;
+  height: 2.75rem;
+  background: var(--color-surface);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-msg);
+}
+
+main > article > header > hgroup > h1 {
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text);
+  letter-spacing: -0.01em;
+}
+
+main > article > header > hgroup > p {
+  font-size: 0.8125rem;
+  font-weight: 300;
+  color: var(--color-text-muted);
+  margin-top: 0.125rem;
+}
+
+/* ── Message list ───────────────────────────────────────────────────────────── */
+
+section {
+  flex: 1;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+section > ol {
+  height: 100%;
+  overflow-y: auto;
+  list-style: none;
+  padding: 1.75rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  scroll-behavior: smooth;
+}
+
+/* ── Empty state ────────────────────────────────────────────────────────────── */
+
+section > ol > li[data-empty] {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+section > ol > li[data-empty] > p {
+  font-size: 0.9rem;
+  font-weight: 300;
+  max-width: 300px;
+  line-height: 1.6;
+}
+
+/* ── Message rows ───────────────────────────────────────────────────────────── */
+
+section > ol > li[data-sender] {
+  display: flex;
+  max-width: 78%;
+}
+
+section > ol > li[data-sender="user"] {
+  align-self: flex-end;
+}
+
+section > ol > li[data-sender="assistant"] {
+  align-self: flex-start;
+}
+
+/* ── Bubbles ────────────────────────────────────────────────────────────────── */
+
+section > ol > li[data-sender] > article {
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius-lg);
+  line-height: 1.6;
+  font-size: 0.9375rem;
+  font-weight: 300;
+}
+
+/* User bubble: dark teal (brand text color as bg) */
+section > ol > li[data-sender="user"] > article {
+  background: var(--color-text);
+  color: #ffffff;
+  border-bottom-right-radius: var(--radius-sm);
+}
+
+/* Assistant bubble: white card */
+section > ol > li[data-sender="assistant"] > article {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-bottom-left-radius: var(--radius-sm);
+  box-shadow: var(--shadow-msg);
+  border: 1px solid var(--color-divider);
+}
+
+/* ── Markdown inside bubbles ────────────────────────────────────────────────── */
+
+section > ol > li[data-sender] > article p {
+  margin: 0 0 0.5em;
+}
+
+section > ol > li[data-sender] > article p:last-child {
+  margin-bottom: 0;
+}
+
+section > ol > li[data-sender] > article ul,
+section > ol > li[data-sender] > article ol {
+  padding-left: 1.25rem;
+  margin: 0.25rem 0 0.5rem;
+}
+
+section > ol > li[data-sender] > article li {
+  margin-bottom: 0.25rem;
+}
+
+section > ol > li[data-sender] > article strong {
+  font-family: var(--font-subhead);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+section > ol > li[data-sender] > article code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: rgba(2, 52, 48, 0.07);
+  padding: 0.1em 0.4em;
+  border-radius: var(--radius-sm);
+}
+
+section > ol > li[data-sender="user"] > article code {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* ── Timestamp ──────────────────────────────────────────────────────────────── */
+
+section > ol > li[data-sender] > article > time {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 400;
+  opacity: 0.5;
+  margin-top: 0.4rem;
+  text-align: right;
+}
+
+section > ol > li[data-sender="assistant"] > article > time {
+  text-align: left;
+}
+
+/* ── Typing indicator ───────────────────────────────────────────────────────── */
+
+section > ol > li[data-sender="assistant"][data-loading] > article {
+  padding: 0.85rem 1rem;
+}
+
+section > ol > li[data-sender="assistant"][data-loading] > article > span {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+section > ol > li[data-sender="assistant"][data-loading] > article > span > i {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--color-text-muted);
+  display: inline-block;
+  animation: bounce 1.2s infinite;
+  font-style: normal;
+}
+
+section > ol > li[data-sender="assistant"][data-loading] > article > span > i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+section > ol > li[data-sender="assistant"][data-loading] > article > span > i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+  40%           { transform: translateY(-5px); opacity: 1; }
+}
+
+/* ── Error banner ───────────────────────────────────────────────────────────── */
+
+section > ol > li[data-error] {
+  align-self: center;
+  max-width: 90%;
+}
+
+section > ol > li[data-error] > article {
+  background: #fff8e1;
+  color: var(--color-text);
+  border: 1px solid var(--color-warn);
+  border-radius: var(--radius-md);
+  padding: 0.65rem 1rem;
+  font-size: 0.875rem;
+}
+
+/* ── Input footer ───────────────────────────────────────────────────────────── */
+
+main > article > footer {
+  padding: 1rem 2.5rem 1.25rem;
+  border-top: 1px solid var(--color-divider);
+  background: var(--color-surface);
+  flex-shrink: 0;
+}
+
+main > article > footer > form {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+main > article > footer > form > input {
+  flex: 1;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+  font-size: 0.9375rem;
+  font-family: var(--font-body);
+  font-weight: 300;
+  color: var(--color-text);
+  background: var(--color-surface-alt);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+main > article > footer > form > input:focus {
+  border-color: var(--color-accent-dark);
+  background: var(--color-surface);
+  box-shadow: 0 0 0 3px rgba(0, 237, 100, 0.2);
+}
+
+main > article > footer > form > input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+main > article > footer > form > button {
+  padding: 0.7rem 1.5rem;
+  background: var(--color-accent);
+  color: var(--color-text);
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 0.9375rem;
+  font-family: var(--font-body);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+main > article > footer > form > button:hover:not(:disabled) {
+  background: var(--color-accent-dark);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 104, 74, 0.3);
+}
+
+main > article > footer > form > button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+main > article > footer > form > button:focus-visible,
+main > article > footer > form > input:focus-visible {
+  outline: 2px solid var(--color-accent-dark);
+  outline-offset: 2px;
+}
+
+/* ── Session badge ──────────────────────────────────────────────────────────── */
+
+main > article > footer > small {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--color-text-disabled);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  text-align: center;
+  font-family: var(--font-mono);
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────────── */
+
+@media screen and (max-width: 768px) {
+  main > article > header {
+    padding: 1rem 1.25rem;
+  }
+
+  section > ol {
+    padding: 1.25rem;
+  }
+
+  main > article > footer {
+    padding: 0.75rem 1.25rem 1rem;
+  }
+
+  section > ol > li[data-sender] {
+    max-width: 90%;
+  }
+}
